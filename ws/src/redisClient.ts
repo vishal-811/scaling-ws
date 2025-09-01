@@ -7,10 +7,10 @@ export let subscriber: RedisClientType | null = null;
 
 export const RedisConnection = async () => {
   publisher = createClient({
-    url: "redis://localhost:6379",
+    url: "redis://rds:6379",
   });
   subscriber = createClient({
-    url: "redis://localhost:6379",
+    url: "redis://rds:6379",
   });
 
   try {

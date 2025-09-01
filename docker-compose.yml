@@ -1,0 +1,42 @@
+services:
+  lb:
+    image: haproxy
+    ports: 
+      - "8000:8080"
+    volumes: 
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg
+    depends_on:
+      - ws1
+      - ws2
+      - ws3
+      - ws4
+
+  rds:
+    image: redis 
+  ws1:
+    image: scaling-ws-server-image
+    environment: 
+      - APPID=server1
+    depends_on:
+      - rds
+
+  ws2: 
+    image: scaling-ws-server-image
+    environment: 
+      - APPID=server2
+    depends_on:
+      - rds
+
+  ws3:
+    image: scaling-ws-server-image
+    environment: 
+      - APPID=server3
+    depends_on:
+      - rds
+
+  ws4: 
+    image: scaling-ws-server-image
+    environment: 
+      - APPID=server4
+    depends_on:
+      - rds
